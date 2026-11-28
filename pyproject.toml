@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "checkthatphone"
-version = "0.2.1"
+version = "1.0.0"
 description = "Official Python client for the CheckThatPhone phone validation API — US & Canada carrier lookup, line type, TCPA litigator and state DNC screening"
 readme = "README.md"
 license = "MIT"
@@ -16,6 +16,7 @@ classifiers = [
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Topic :: Communications :: Telephony",
+  "Typing :: Typed",
 ]
 
 [project.urls]

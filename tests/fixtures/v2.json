@@ -1,0 +1,501 @@
+{
+  "lookup_examples": [
+    {
+      "id": "mobile",
+      "title": "A mobile number, no checks",
+      "request": {
+        "phone": "2125550100"
+      },
+      "response": {
+        "number": {
+          "e164": "+12125550100",
+          "national": "(212) 555-0100",
+          "international": "+1 212-555-0100",
+          "rfc3966": "tel:+1-212-555-0100",
+          "valid": true,
+          "invalid_reason": null,
+          "line_type": "mobile",
+          "ported": false,
+          "deactivation_date": null,
+          "original_carrier": null,
+          "test_number": true
+        },
+        "carrier": {
+          "name": "Test Wireless",
+          "brand": "Test Wireless",
+          "voip_wholesale": false,
+          "ocn": "TEST",
+          "lrn": "2125550100",
+          "category": "WIRELESS"
+        },
+        "sms": {
+          "line_can_receive": true,
+          "reasons": [],
+          "landline": {
+            "status": "not_requested"
+          }
+        },
+        "compliance": {
+          "litigator": {
+            "status": "not_requested"
+          },
+          "dnc_state": {
+            "status": "not_requested"
+          },
+          "dnc_complainer": {
+            "status": "not_requested"
+          }
+        },
+        "location": {
+          "country": "US",
+          "region": "NY",
+          "regions": [
+            "NY"
+          ],
+          "city": null,
+          "rate_center": null,
+          "time_zones": [
+            {
+              "name": "America/New_York",
+              "utc_offset": "-05:00"
+            }
+          ]
+        },
+        "ip_location": null,
+        "meta": {
+          "checked_at": "2026-11-23T15:04:05Z",
+          "credits": {
+            "total": 0,
+            "lookup": 0,
+            "litigator": 0,
+            "landline_sms": 0
+          },
+          "request_id": "req_3f9c2a71b04e4d5a9c1e"
+        }
+      }
+    },
+    {
+      "id": "litigator",
+      "title": "A litigator match on a mobile line",
+      "request": {
+        "phone": "2125550104",
+        "checks": [
+          "litigator",
+          "dnc_state",
+          "dnc_complainer"
+        ]
+      },
+      "response": {
+        "number": {
+          "e164": "+12125550104",
+          "national": "(212) 555-0104",
+          "international": "+1 212-555-0104",
+          "rfc3966": "tel:+1-212-555-0104",
+          "valid": true,
+          "invalid_reason": null,
+          "line_type": "mobile",
+          "ported": false,
+          "deactivation_date": null,
+          "original_carrier": null,
+          "test_number": true
+        },
+        "carrier": {
+          "name": "Test Wireless",
+          "brand": "Test Wireless",
+          "voip_wholesale": false,
+          "ocn": "TEST",
+          "lrn": "2125550104",
+          "category": "WIRELESS"
+        },
+        "sms": {
+          "line_can_receive": true,
+          "reasons": [],
+          "landline": {
+            "status": "not_requested"
+          }
+        },
+        "compliance": {
+          "litigator": {
+            "status": "checked",
+            "match": true,
+            "type": "litigator",
+            "name": "Test Litigator"
+          },
+          "dnc_state": {
+            "status": "checked",
+            "listed": false
+          },
+          "dnc_complainer": {
+            "status": "checked",
+            "listed": false
+          }
+        },
+        "location": {
+          "country": "US",
+          "region": "NY",
+          "regions": [
+            "NY"
+          ],
+          "city": null,
+          "rate_center": null,
+          "time_zones": [
+            {
+              "name": "America/New_York",
+              "utc_offset": "-05:00"
+            }
+          ]
+        },
+        "ip_location": null,
+        "meta": {
+          "checked_at": "2026-11-23T15:04:05Z",
+          "credits": {
+            "total": 0,
+            "lookup": 0,
+            "litigator": 0,
+            "landline_sms": 0
+          },
+          "request_id": "req_3f9c2a71b04e4d5a9c1e"
+        }
+      }
+    },
+    {
+      "id": "landline",
+      "title": "A text-enabled landline",
+      "request": {
+        "phone": "2125550102",
+        "checks": [
+          "landline_sms"
+        ]
+      },
+      "response": {
+        "number": {
+          "e164": "+12125550102",
+          "national": "(212) 555-0102",
+          "international": "+1 212-555-0102",
+          "rfc3966": "tel:+1-212-555-0102",
+          "valid": true,
+          "invalid_reason": null,
+          "line_type": "landline",
+          "ported": false,
+          "deactivation_date": null,
+          "original_carrier": null,
+          "test_number": true
+        },
+        "carrier": {
+          "name": "Test Telephone",
+          "brand": "Test Telephone",
+          "voip_wholesale": false,
+          "ocn": "TEST",
+          "lrn": "2125550102",
+          "category": "CLEC"
+        },
+        "sms": {
+          "line_can_receive": true,
+          "reasons": [],
+          "landline": {
+            "status": "checked",
+            "enabled": true,
+            "provider": "Test Messaging"
+          }
+        },
+        "compliance": {
+          "litigator": {
+            "status": "not_requested"
+          },
+          "dnc_state": {
+            "status": "not_requested"
+          },
+          "dnc_complainer": {
+            "status": "not_requested"
+          }
+        },
+        "location": {
+          "country": "US",
+          "region": "NY",
+          "regions": [
+            "NY"
+          ],
+          "city": null,
+          "rate_center": null,
+          "time_zones": [
+            {
+              "name": "America/New_York",
+              "utc_offset": "-05:00"
+            }
+          ]
+        },
+        "ip_location": null,
+        "meta": {
+          "checked_at": "2026-11-23T15:04:05Z",
+          "credits": {
+            "total": 0,
+            "lookup": 0,
+            "litigator": 0,
+            "landline_sms": 0
+          },
+          "request_id": "req_3f9c2a71b04e4d5a9c1e"
+        }
+      }
+    },
+    {
+      "id": "deactivated",
+      "title": "A recently deactivated number in a state the DNC check does not cover",
+      "request": {
+        "phone": "6155550103",
+        "checks": [
+          "dnc_state"
+        ]
+      },
+      "response": {
+        "number": {
+          "e164": "+16155550103",
+          "national": "(615) 555-0103",
+          "international": "+1 615-555-0103",
+          "rfc3966": "tel:+1-615-555-0103",
+          "valid": true,
+          "invalid_reason": null,
+          "line_type": "mobile",
+          "ported": false,
+          "deactivation_date": "2026-11-09",
+          "original_carrier": null,
+          "test_number": true
+        },
+        "carrier": {
+          "name": "Test Wireless",
+          "brand": "Test Wireless",
+          "voip_wholesale": false,
+          "ocn": "TEST",
+          "lrn": "6155550103",
+          "category": "WIRELESS"
+        },
+        "sms": {
+          "line_can_receive": false,
+          "reasons": [
+            "recently_deactivated"
+          ],
+          "landline": {
+            "status": "not_requested"
+          }
+        },
+        "compliance": {
+          "litigator": {
+            "status": "not_requested"
+          },
+          "dnc_state": {
+            "status": "not_covered"
+          },
+          "dnc_complainer": {
+            "status": "not_requested"
+          }
+        },
+        "location": {
+          "country": "US",
+          "region": "TN",
+          "regions": [
+            "TN"
+          ],
+          "city": null,
+          "rate_center": null,
+          "time_zones": [
+            {
+              "name": "America/Chicago",
+              "utc_offset": "-06:00"
+            }
+          ]
+        },
+        "ip_location": null,
+        "meta": {
+          "checked_at": "2026-11-23T15:04:05Z",
+          "credits": {
+            "total": 0,
+            "lookup": 0,
+            "litigator": 0,
+            "landline_sms": 0
+          },
+          "request_id": "req_3f9c2a71b04e4d5a9c1e"
+        }
+      }
+    },
+    {
+      "id": "unassigned",
+      "title": "A number that is not assigned",
+      "request": {
+        "phone": "4165550106",
+        "checks": [
+          "litigator"
+        ]
+      },
+      "response": {
+        "number": {
+          "e164": "+14165550106",
+          "national": "(416) 555-0106",
+          "international": "+1 416-555-0106",
+          "rfc3966": "tel:+1-416-555-0106",
+          "valid": false,
+          "invalid_reason": "not_assigned",
+          "line_type": "unknown",
+          "ported": false,
+          "deactivation_date": null,
+          "original_carrier": null,
+          "test_number": true
+        },
+        "carrier": null,
+        "sms": {
+          "line_can_receive": false,
+          "reasons": [
+            "invalid_number"
+          ],
+          "landline": {
+            "status": "not_requested"
+          }
+        },
+        "compliance": {
+          "litigator": {
+            "status": "checked",
+            "match": false,
+            "type": null,
+            "name": null
+          },
+          "dnc_state": {
+            "status": "not_requested"
+          },
+          "dnc_complainer": {
+            "status": "not_requested"
+          }
+        },
+        "location": {
+          "country": "CA",
+          "region": "ON",
+          "regions": [
+            "ON"
+          ],
+          "city": null,
+          "rate_center": null,
+          "time_zones": [
+            {
+              "name": "America/Toronto",
+              "utc_offset": "-05:00"
+            }
+          ]
+        },
+        "ip_location": null,
+        "meta": {
+          "checked_at": "2026-11-23T15:04:05Z",
+          "credits": {
+            "total": 0,
+            "lookup": 0,
+            "litigator": 0,
+            "landline_sms": 0
+          },
+          "request_id": "req_3f9c2a71b04e4d5a9c1e"
+        }
+      }
+    },
+    {
+      "id": "impossible",
+      "title": "A number that cannot exist",
+      "request": {
+        "phone": "212-055-1234"
+      },
+      "response": {
+        "number": {
+          "e164": null,
+          "national": null,
+          "international": null,
+          "rfc3966": null,
+          "valid": false,
+          "invalid_reason": "exchange_starts_0_or_1",
+          "line_type": "unknown",
+          "ported": null,
+          "deactivation_date": null,
+          "original_carrier": null,
+          "test_number": false
+        },
+        "carrier": null,
+        "sms": {
+          "line_can_receive": false,
+          "reasons": [
+            "invalid_number"
+          ],
+          "landline": {
+            "status": "not_requested"
+          }
+        },
+        "compliance": {
+          "litigator": {
+            "status": "not_requested"
+          },
+          "dnc_state": {
+            "status": "not_requested"
+          },
+          "dnc_complainer": {
+            "status": "not_requested"
+          }
+        },
+        "location": {
+          "country": null,
+          "region": null,
+          "regions": [],
+          "city": null,
+          "rate_center": null,
+          "time_zones": []
+        },
+        "ip_location": null,
+        "meta": {
+          "checked_at": "2026-11-23T15:04:05Z",
+          "credits": {
+            "total": 0,
+            "lookup": 0,
+            "litigator": 0,
+            "landline_sms": 0
+          },
+          "request_id": "req_3f9c2a71b04e4d5a9c1e"
+        }
+      }
+    }
+  ],
+  "number_info_example": {
+    "phone": "4165550100",
+    "response": {
+      "number": {
+        "possible": true,
+        "invalid_reason": null,
+        "e164": "+14165550100",
+        "national": "(416) 555-0100",
+        "international": "+1 416-555-0100",
+        "rfc3966": "tel:+1-416-555-0100",
+        "test_number": true
+      },
+      "area_code": {
+        "code": "416",
+        "known": true,
+        "in_service": true,
+        "in_service_from": null,
+        "kind": "geographic",
+        "country": "CA",
+        "region": "ON",
+        "regions": [
+          "ON"
+        ]
+      },
+      "time_zones": [
+        {
+          "name": "America/Toronto",
+          "utc_offset": "-05:00"
+        }
+      ],
+      "meta": {
+        "checked_at": "2026-11-23T15:04:05Z",
+        "credits_used": 0,
+        "area_code_data_date": "2026-11-22"
+      }
+    }
+  },
+  "problem_example": {
+    "type": "about:blank",
+    "title": "Unknown check",
+    "status": 400,
+    "code": "unknown_check",
+    "detail": "\"litigater\" is not a check. Valid checks: litigator, landline_sms, dnc_state, dnc_complainer."
+  }
+}
