@@ -2,22 +2,26 @@
   "url": "https://context7.com/checkthatphone/checkthatphone-python",
   "public_key": "pk_myACxfWPzrWxBwYpxwudD",
   "projectTitle": "CheckThatPhone Python SDK",
-  "description": "Official Python client for the CheckThatPhone phone validation API: US and Canada carrier lookup, line type, portability, deliverability, GeoIP and timezone, TCPA litigator screening and a free state do-not-call scrub in one call.",
+  "description": "Official Python client for the CheckThatPhone phone validation API: US and Canada carrier lookup, line type, portability, whether a line can receive texts, number location and time zones, a TCPA litigator check and free state do-not-call and complainer checks in one call.",
   "excludeFolders": [
     "checkthatphone",
     "tests",
     ".github"
   ],
   "rules": [
-    "Phone numbers must be US or Canadian: 10 digits, or 11 digits starting with 1. Strip formatting before calling client.lookup(); anything else is rejected with HTTP 400 and costs nothing.",
+    "Phone numbers must be US or Canadian: 10 digits, or 11 digits starting with 1; formatting is ignored. A number that cannot exist is not an error: client.lookup() returns a record with data['number']['valid'] False at 0 credits.",
     "Keep the API key server-side, e.g. CheckThatPhone(api_key=os.environ['CHECKTHATPHONE_API_KEY']). Never embed it in client-side code.",
-    "Every value in result.data is a string: compare with 'true' / 'false' (result.data.get('deliverable') == 'true'), never with booleans. Use .get(), because add-on fields are absent unless requested.",
-    "Use result.data['action'] and result.data['deliverable'] as the recommendation for a number. Do not re-derive deliverability from raw carrier fields.",
-    "Pass ip= (the contact's IP address) whenever you have it: it upgrades location to city level and sets an IANA timezone (result.data['timezone']) at no extra credit. Without it, location falls back to the area code.",
-    "Add-ons are opt-in keyword arguments. litigator_filter=True costs +1 credit per lookup; landline_sms_lookup=True costs +1 credit only when the number is a landline. Enable only the add-ons you read.",
-    "dnc_state=True (state do-not-call registries) and dnc_complainer=True (national complainer list) are free add-ons. dnc_other=True is a deprecated alias that enables both DNC checks.",
-    "With dnc_state, read result.data.get('dncStateChecked') before dncStateResult: both are absent for the 12 states with no registry data (not checked, never clear), and 'error' means the check could not complete.",
-    "Catch CheckThatPhoneError and check its retryable attribute before retrying; a 429 means the per-minute rate limit was hit, so back off. Failed and invalid requests cost 0 credits.",
-    "One lookup costs one credit plus any add-ons (result.credits_used). The free tier is 500 lookups per month and hard-capped, so cache results if you re-check the same numbers often."
+    "client.lookup() calls API v2. result.data is a nested dict with the groups number, carrier, sms, compliance, location, ip_location, meta. Values are real booleans, a key never disappears, and None means not known.",
+    "Name optional checks in one list: client.lookup(phone, checks=['litigator', 'landline_sms', 'dnc_state', 'dnc_complainer']). client.lookup() takes phone, ip and checks; any other keyword raises TypeError.",
+    "A lookup costs 1 credit. The litigator check adds 1 credit whenever it is requested. landline_sms adds 1 credit only when it ran (it does not run on mobile lines). dnc_state and dnc_complainer are free. Request only the checks you read.",
+    "Each check is a dict with a status; read it first. The result keys (match, listed, enabled) exist only when status == 'checked'. not_requested, not_applicable, not_covered, skipped and error all mean the answer is unknown, never clear.",
+    "data['sms']['line_can_receive'] is a fact about the line, not advice to send. Litigator and do-not-call results never change it; read data['compliance'] and your own consent records too. data['sms']['reasons'] says why it is False.",
+    "data['location'] is where the number was issued, not where the person is now. Pass ip= to also get data['ip_location'] for that IP address (None when no ip was sent). data['carrier'] is None for a number that is not assigned.",
+    "dnc_state covers 38 states plus DC and does not look at the federal Do Not Call registry. For a number from one of the other 12 states, or outside the US, its status is 'not_covered': that is not a clear result.",
+    "Catch CheckThatPhoneError and branch on err.code (rate_limited, quota_exceeded, unknown_check, unauthorized, service_busy, ...) and err.status, never on title or detail. Retry only if err.retryable, after err.retry_after seconds when it is set.",
+    "For tests use any area code plus 555-0100 to 555-0199: 0 credits, fixed answers. The last two digits pick the answer: 00 mobile, 01 landline, 02 text-enabled landline, 03 deactivated, 04 litigator match, 05 do-not-call listed, 06 not assigned.",
+    "client.number_info(phone) costs 0 credits and makes no carrier lookup: formats, area code, country, region and time zones in .data.",
+    "result.credits_used is what one lookup cost; data['meta']['credits'] splits it. The Free plan includes 500 credits a month and stops at its allowance (error code quota_exceeded), so cache results if you re-check the same numbers often.",
+    "Version 1.0 has no API v1 call. API v1 keeps working: code that needs it uses the 0.2.x releases (pip install 'checkthatphone==0.2.*'). Do not guess v1 fields: the v1 reference at https://checkthatphone.com/docs/v1 opens after sign-in."
   ]
 }
