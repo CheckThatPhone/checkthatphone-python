@@ -135,11 +135,15 @@ class Carrier(TypedDict):
     brand: Optional[str]
     """One name for the carrier and its variants: ``AT&T`` for
     ``AT&T Illinois``."""
+    voip_provider: Optional[bool]
+    """VoIP detection, by carrier: True when the carrier is an internet-phone
+    (VoIP) provider, such as Bandwidth, Twilio or a cable phone service. It
+    describes the carrier, not the person. None when the lookup names no
+    carrier."""
     voip_wholesale: Optional[bool]
-    """True when the carrier is on a list of internet-phone and wholesale
-    providers. A fact about the carrier, not about the person. False means
-    the carrier is not on the list, not that the line is a traditional one.
-    None when the lookup names no carrier."""
+    """True when the carrier is one of the wholesale providers behind calling
+    and texting apps and business phone systems. A narrower fact than
+    ``voip_provider``. None when the lookup names no carrier."""
     ocn: Optional[str]
     """Operating Company Number. Four characters; it can contain a letter."""
     lrn: Optional[str]

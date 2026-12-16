@@ -23,6 +23,7 @@
         "carrier": {
           "name": "Test Wireless",
           "brand": "Test Wireless",
+          "voip_provider": false,
           "voip_wholesale": false,
           "ocn": "TEST",
           "lrn": "2125550100",
@@ -102,6 +103,7 @@
         "carrier": {
           "name": "Test Wireless",
           "brand": "Test Wireless",
+          "voip_provider": false,
           "voip_wholesale": false,
           "ocn": "TEST",
           "lrn": "2125550104",
@@ -184,6 +186,7 @@
         "carrier": {
           "name": "Test Telephone",
           "brand": "Test Telephone",
+          "voip_provider": false,
           "voip_wholesale": false,
           "ocn": "TEST",
           "lrn": "2125550102",
@@ -263,6 +266,7 @@
         "carrier": {
           "name": "Test Wireless",
           "brand": "Test Wireless",
+          "voip_provider": false,
           "voip_wholesale": false,
           "ocn": "TEST",
           "lrn": "6155550103",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-15)
+
+### Added
+
+- `carrier.voip_provider` in the lookup record and its type: VoIP detection, by carrier. It is `True` when the number's carrier is an internet-phone (VoIP) provider, such as Bandwidth, Twilio or a cable phone service. There is no VoIP line type: these numbers usually come back as `landline`. No option to pass and no extra credit.
+
 ## 1.0.0 (2026-11-28)
 
 `client.lookup()` now calls API v2 and returns a new record. API v1 keeps working: to stay on it, stay on the 0.2.x releases of this package.

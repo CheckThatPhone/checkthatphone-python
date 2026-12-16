@@ -95,7 +95,10 @@ class UpgradingTests(unittest.TestCase):
         package = re.search(r'^name = "([^"]+)"$', PYPROJECT, flags=re.M).group(1)
         command = f'pip install "{package}==0.2.*"'
         self.assertIn(command, README.split("## Upgrading from 0.x")[1].split("\n## ")[0])
-        self.assertIn(command, CHANGELOG.split("\n## ")[1])
+        release = next(
+            part for part in CHANGELOG.split("\n## ") if part.startswith("1.0.0")
+        )
+        self.assertIn(command, release)
         self.assertIn(command.replace('"', "'"), DOCS["context7.json"])
 
     def test_the_readme_links_the_section_it_points_to(self):

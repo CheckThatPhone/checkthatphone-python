@@ -19,7 +19,7 @@ from typing import Any, List, Optional, Sequence, Tuple
 
 from .types import LookupData, NumberInfoData
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = [
     "CheckThatPhone",
     "CheckThatPhoneError",
