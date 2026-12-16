@@ -66,7 +66,7 @@ The record has seven groups:
 | Group | What it holds |
 | --- | --- |
 | `number` | The number itself: how to write it, whether it exists, what kind of line it is. |
-| `carrier` | The carrier that serves the number now. `None` for a number that is not assigned. |
+| `carrier` | The carrier that serves the number now. `carrier.voip_provider` is VoIP detection, by carrier: `True` when the carrier is a VoIP provider. `None` for a number that is not assigned. |
 | `sms` | Whether the line can take a text message. |
 | `compliance` | The checks you asked for, each with its own status. |
 | `location` | Where the number was issued. Not where the person is now. |
@@ -93,6 +93,7 @@ This is the full record for the lookup above, a litigator match on a mobile line
   "carrier": {
     "name": "Test Wireless",
     "brand": "Test Wireless",
+    "voip_provider": false,
     "voip_wholesale": false,
     "ocn": "TEST",
     "lrn": "2125550104",
